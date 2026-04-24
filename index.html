@@ -1,0 +1,2153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PM 2.0 File Browser</title>
+    <link rel="stylesheet" href="/styles.css?v=202604181026">
+  </head>
+  <body>
+    <main class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="mark">PM</div>
+          <div>
+            <p class="eyebrow">Local file browser</p>
+            <h1>PM 2.0 Codex</h1>
+          </div>
+        </div>
+
+        <div class="nav-tabs" aria-label="Navigation mode" id="navTabs"></div>
+
+        <div class="nav-panel" data-panel="tools">
+        <div class="search-grid">
+          <label>
+            <span class="eyebrow">Search files</span>
+            <input class="search" id="search" type="search" placeholder="templates, governance, README..." autocomplete="off">
+          </label>
+          <div class="search-options">
+            <select class="select" id="searchScope" aria-label="Search scope">
+              <option value="all">All files</option>
+              <option value="folder">Current folder</option>
+              <option value="view">Current smart view</option>
+              <option value="contents">File contents</option>
+              <option value="headings">Headings</option>
+              <option value="tasks">Tasks</option>
+              <option value="decisions">Decisions</option>
+              <option value="templates">Templates</option>
+            </select>
+          </div>
+        </div>
+
+        <section class="nav-section" data-section="views">
+          <button class="section-toggle" type="button" data-toggle-section="views"><span>Views</span><span id="viewsToggle">⌄</span></button>
+          <div class="section-body">
+            <div class="smart-header" id="activeSmartHeader" hidden></div>
+            <div class="smart-views" id="smartViews" aria-label="Smart navigation views"></div>
+            <div class="preset-row subtle-tools" id="presetRow" aria-label="Saved filter presets"></div>
+            <div class="micro-row subtle-tools">
+              <button class="micro-button" id="addCustomView" type="button">Add custom smart view</button>
+              <button class="micro-button" id="savePreset" type="button">Save preset</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="active-filters" id="activeFilters"></div>
+
+        <section class="nav-section" data-section="shortcuts">
+          <button class="section-toggle" type="button" data-toggle-section="shortcuts"><span>Quick links</span><span id="shortcutsToggle">⌄</span></button>
+          <div class="section-body">
+            <div class="quick-links" id="quickLinks" aria-label="Key files">
+              <button class="quick-link" type="button" data-file-open="Product Management 2.0 - Codex/MAP_OF_PM_2_0.md">Map</button>
+              <button class="quick-link" type="button" data-file-open="Product Management 2.0 - Codex/01_SHARED_CODEX/USE_CASE_INDEX.md">Use Cases</button>
+              <button class="quick-link" type="button" data-file-open="Product Management 2.0 - Codex/04_ROLLOUT_AND_TRAINING/MASTER_BUILDOUT_TODO_LIST.md">Backlog</button>
+              <button class="quick-link" type="button" data-file-open="Product Management 2.0 - Codex/04_ROLLOUT_AND_TRAINING/MVP_V1_READINESS_CHECKLIST.md">Readiness</button>
+              <button class="quick-link" type="button" data-file-open="Product Management 2.0 - Codex/03_GOVERNANCE/GOVERNANCE_QUICK_RULES.md">Quick Rules</button>
+              <button class="quick-link" type="button" data-file-open="PROJECTS/PM_2_0.md">Project Log</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="nav-section" data-section="filters">
+          <button class="section-toggle" type="button" data-toggle-section="filters"><span>Filters</span><span id="filtersToggle">⌄</span></button>
+          <div class="section-body">
+            <div class="filter-section" aria-label="File type filters">
+              <span class="eyebrow filter-label">File type</span>
+              <div class="filter-row" id="typeFilters"></div>
+            </div>
+            <div class="filter-section" aria-label="Status filters">
+              <span class="eyebrow filter-label">Status</span>
+              <div class="filter-row" id="statusFilters">
+                <button class="filter-chip" type="button" data-status="All" aria-pressed="true">All</button>
+                <button class="filter-chip" type="button" data-status="TODO" aria-pressed="false">TODO</button>
+                <button class="filter-chip" type="button" data-status="IN_PROGRESS" aria-pressed="false">In progress</button>
+                <button class="filter-chip" type="button" data-status="PAUSED" aria-pressed="false">Paused</button>
+              </div>
+            </div>
+            <button class="toggle-focus" id="toggleFocus" type="button">PM 2.0 only</button>
+            <button class="toggle-focus" id="toggleBacklog" type="button">Backlog only</button>
+            <div class="micro-row" id="advancedFilters"></div>
+          </div>
+        </section>
+
+        <section class="nav-section" data-section="tasks">
+          <button class="section-toggle" type="button" data-toggle-section="tasks"><span>Tasks</span><span id="tasksToggle">⌄</span></button>
+          <div class="section-body side-panel" id="taskPanel"></div>
+        </section>
+
+        <section class="nav-section" data-section="layout" hidden>
+          <button class="section-toggle" type="button" data-toggle-section="layout"><span>Layout</span><span id="layoutToggle">⌄</span></button>
+          <div class="section-body">
+            <div class="profile-grid">
+              <select class="select" id="workspaceProfile" aria-label="Workspace profile">
+                <option value="power">Power workspace</option>
+                <option value="simple">Simple workspace</option>
+                <option value="pm">PM workspace</option>
+              </select>
+              <select class="select" id="roleProfile" aria-label="PM role profile">
+                <option value="generalist">PM generalist</option>
+                <option value="governance">Governance reviewer</option>
+                <option value="builder">Buildout owner</option>
+                <option value="pilot">Pilot operator</option>
+              </select>
+              <select class="select" id="pilotProfile" aria-label="Pilot profile">
+                <option value="default">Default pilot</option>
+                <option value="onboarding">Onboarding pilot</option>
+                <option value="review">Review pilot</option>
+              </select>
+            </div>
+            <div class="micro-row" style="margin-top: 7px;">
+              <button class="micro-button" id="toggleIconRail" type="button">Icon rail</button>
+              <button class="micro-button" id="toggleLabels" type="button">Labels</button>
+              <button class="micro-button" id="toggleSimpleMode" type="button">Simple mode</button>
+              <button class="micro-button" id="resetLayout" type="button">Reset layout</button>
+              <button class="micro-button" id="resetNav" type="button">Reset nav</button>
+              <button class="micro-button" id="showShortcuts" type="button">Shortcuts</button>
+            </div>
+          </div>
+        </section>
+        </div>
+
+        <div class="nav-panel" data-panel="tree" hidden>
+        <div class="sort-row" aria-label="Sort files">
+          <button class="sort-button" type="button" data-sort="path" aria-pressed="true">Tree</button>
+          <button class="sort-button" type="button" data-sort="title" aria-pressed="false">Name</button>
+          <button class="sort-button" type="button" data-sort="type" aria-pressed="false">Type</button>
+          <button class="sort-button" type="button" data-sort="modified" aria-pressed="false">Active</button>
+        </div>
+
+        <div class="tree-tools">
+          <button class="tree-tool" id="expandAll" type="button">Expand</button>
+          <button class="tree-tool" id="collapseAll" type="button">Collapse</button>
+          <button class="tree-tool" id="clearFilters" type="button">Reset</button>
+        </div>
+
+        <div class="meta-row">
+          <span id="count">Loading files...</span>
+          <span id="modeLabel">Rendered</span>
+        </div>
+
+        <nav class="file-list" id="fileList" aria-label="Markdown files"></nav>
+        </div>
+      </aside>
+
+      <section class="content">
+        <div class="doc-shell">
+          <div class="doc-header">
+            <div class="doc-title">
+              <div class="breadcrumb" id="breadcrumb"></div>
+              <h2 id="docTitle">Choose a file</h2>
+              <p id="docPath">Select a Markdown file from the left.</p>
+              <div class="doc-meta" id="docMeta"></div>
+            </div>
+            <div class="toolbar">
+              <button class="tool-button" id="homeButton" type="button">Home</button>
+              <button class="tool-button" id="previousFile" type="button">Previous</button>
+              <button class="tool-button" id="nextFile" type="button">Next</button>
+              <button class="tool-button" id="toggleRaw" type="button">Raw</button>
+              <button class="tool-button secondary" id="openPalette" type="button">Find</button>
+              <button class="tool-button secondary utility" id="toggleSidebar" type="button">Nav</button>
+              <button class="tool-button secondary utility" id="toggleWidth" type="button">Wide</button>
+            </div>
+          </div>
+
+          <article class="viewer">
+            <div class="empty" id="empty">Loading PM 2.0 files from this machine...</div>
+            <div class="doc-main">
+              <div class="markdown" id="viewer" hidden></div>
+            </div>
+            <aside class="toc" id="toc" hidden>
+              <p class="toc-title">On This Page</p>
+              <div id="tocLinks"></div>
+              <button class="toc-changelog-toggle" id="tocChangelogToggle" type="button" aria-expanded="false">Changelog</button>
+              <div class="toc-changelog" id="tocChangelog" hidden></div>
+            </aside>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="palette-backdrop" id="paletteBackdrop" hidden>
+      <div class="palette" role="dialog" aria-label="Command palette">
+        <input id="paletteSearch" type="search" placeholder="Open a file or run a command..." autocomplete="off">
+        <div class="palette-results" id="paletteResults"></div>
+      </div>
+    </div>
+
+    <aside class="shortcut-overlay" id="shortcutOverlay" hidden>
+      <h3>Keyboard shortcuts</h3>
+      <p><strong>/</strong> search navigation</p>
+      <p><strong>j / k</strong> move selected nav item</p>
+      <p><strong>Enter</strong> open selected nav item</p>
+      <p><strong>← / →</strong> previous / next visible file</p>
+      <p><strong>⌘K / Ctrl-K</strong> command palette</p>
+      <p><strong>?</strong> toggle this overlay</p>
+    </aside>
+
+    <script>
+      const fileListEl = document.querySelector("#fileList");
+      const viewerEl = document.querySelector("#viewer");
+      const viewerShellEl = document.querySelector(".viewer");
+      const emptyEl = document.querySelector("#empty");
+      const searchEl = document.querySelector("#search");
+      const countEl = document.querySelector("#count");
+      const titleEl = document.querySelector("#docTitle");
+      const pathEl = document.querySelector("#docPath");
+      const rawButton = document.querySelector("#toggleRaw");
+      const homeButton = document.querySelector("#homeButton");
+      const previousButton = document.querySelector("#previousFile");
+      const nextButton = document.querySelector("#nextFile");
+      const modeLabel = document.querySelector("#modeLabel");
+      const focusButton = document.querySelector("#toggleFocus");
+      const backlogButton = document.querySelector("#toggleBacklog");
+      const breadcrumbEl = document.querySelector("#breadcrumb");
+      const docMetaEl = document.querySelector("#docMeta");
+      const typeFiltersEl = document.querySelector("#typeFilters");
+      const statusFiltersEl = document.querySelector("#statusFilters");
+      const activeFiltersEl = document.querySelector("#activeFilters");
+      const smartViewsEl = document.querySelector("#smartViews");
+      const sortButtons = [...document.querySelectorAll(".sort-button")];
+      const expandAllButton = document.querySelector("#expandAll");
+      const collapseAllButton = document.querySelector("#collapseAll");
+      const clearFiltersButton = document.querySelector("#clearFilters");
+      const toggleSidebarButton = document.querySelector("#toggleSidebar");
+      const openPaletteButton = document.querySelector("#openPalette");
+      const toggleWidthButton = document.querySelector("#toggleWidth");
+      const tocEl = document.querySelector("#toc");
+      const tocLinksEl = document.querySelector("#tocLinks");
+      const tocChangelogToggle = document.querySelector("#tocChangelogToggle");
+      const tocChangelogEl = document.querySelector("#tocChangelog");
+      const appEl = document.querySelector(".app");
+      const contentEl = document.querySelector(".content");
+      const docShellEl = document.querySelector(".doc-shell");
+      const paletteBackdropEl = document.querySelector("#paletteBackdrop");
+      const paletteSearchEl = document.querySelector("#paletteSearch");
+      const paletteResultsEl = document.querySelector("#paletteResults");
+      const searchScopeEl = document.querySelector("#searchScope");
+      const activeSmartHeaderEl = document.querySelector("#activeSmartHeader");
+      const presetRowEl = document.querySelector("#presetRow");
+      const addCustomViewButton = document.querySelector("#addCustomView");
+      const savePresetButton = document.querySelector("#savePreset");
+      const taskPanelEl = document.querySelector("#taskPanel");
+      const navTabsEl = document.querySelector("#navTabs");
+      const advancedFiltersEl = document.querySelector("#advancedFilters");
+      const workspaceProfileEl = document.querySelector("#workspaceProfile");
+      const roleProfileEl = document.querySelector("#roleProfile");
+      const pilotProfileEl = document.querySelector("#pilotProfile");
+      const toggleIconRailButton = document.querySelector("#toggleIconRail");
+      const toggleLabelsButton = document.querySelector("#toggleLabels");
+      const toggleSimpleModeButton = document.querySelector("#toggleSimpleMode");
+      const resetLayoutButton = document.querySelector("#resetLayout");
+      const resetNavButton = document.querySelector("#resetNav");
+      const showShortcutsButton = document.querySelector("#showShortcuts");
+      const shortcutOverlayEl = document.querySelector("#shortcutOverlay");
+      const quickLinksEl = document.querySelector("#quickLinks");
+      const quickLinks = [...document.querySelectorAll(".quick-link")];
+
+      const storageKey = "pm20FileBrowserState";
+      let files = [];
+      let activePath = "";
+      let activeContent = "";
+      let showRaw = false;
+      let pmOnly = false;
+      let backlogOnly = false;
+      let activeType = "All";
+      let activeStatus = "All";
+      let activeView = "all";
+      let activeFolder = "";
+      let sortMode = "path";
+      let searchScope = "all";
+      let selectedNavPath = "";
+      let activeTab = "tree";
+      let hiddenAdvancedFilter = "";
+      let workspaceProfile = "power";
+      let roleProfile = "generalist";
+      let pilotProfile = "default";
+      let iconRail = false;
+      let labelsCollapsed = false;
+      let simpleMode = false;
+      let paletteSelection = 0;
+      let customSmartViews = [];
+      let savedPresets = [];
+      let usageTelemetry = {};
+      let sidebarHidden = false;
+      let currentHeadings = [];
+      let wideMode = false;
+      let tocChangelogOpen = false;
+      const collapsedSections = new Set();
+      const collapsedFolders = new Set();
+      const typeFilterOrder = ["All", "Backlog", "Template", "Governance", "Context", "Rule", "Skill", "Agent", "Rollout", "Reference", "Log", "File"];
+
+      const navTabs = [
+        { id: "tools", label: "Search" },
+        { id: "tree", label: "Files" }
+      ];
+
+      const baseSmartViews = [
+        { id: "all", icon: "○", label: "All", description: "Everything in the visible workspace.", matcher: () => true },
+        { id: "active", icon: "↯", label: "Active", description: "Files with active or TODO work.", matcher: file => file.statuses.includes("IN_PROGRESS") || file.statuses.includes("TODO") || file.path.endsWith("PROJECTS/PM_2_0.md") },
+        { id: "backlogs", icon: "!", label: "Backlogs", description: "Backlogs, TODO lists, readiness, and feedback files.", matcher: file => file.type === "Backlog" || /TODO_LIST|BACKLOG|READINESS|FEEDBACK|PM_2_0/.test(file.name) },
+        { id: "templates", icon: "#", label: "Templates", description: "Reusable artifact and context templates.", matcher: file => file.type === "Template" || file.path.includes("/templates/") },
+        { id: "governance", icon: "§", label: "Governance", description: "Governance, rules, taxonomy, and review materials.", matcher: file => file.type === "Governance" || file.type === "Rule" || file.path.includes("/03_GOVERNANCE/") },
+        { id: "ownership", icon: "O", label: "Ownership", description: "Stewardship policy, ownership registry, and pending review routing.", defaultFile: "Product Management 2.0 - Codex/03_GOVERNANCE/OWNERSHIP_REGISTRY.md", matcher: file => /OWNERSHIP|STEWARDSHIP|CHANGE_MANAGEMENT|CHANGE_REQUEST/i.test(file.path) },
+        { id: "updated", icon: "◷", label: "Updated", description: "Files changed in the last two days.", matcher: file => new Date(file.modifiedAt || 0).getTime() >= Date.now() - (1000 * 60 * 60 * 24 * 2) },
+        { id: "buildout", icon: "▣", label: "Buildout", description: "Rollout, buildout, readiness, and known gaps.", matcher: file => /BUILDOUT|ROLLOUT|READINESS|KNOWN_GAPS|DO_NOT_BUILD/i.test(file.path) },
+        { id: "context", icon: "@", label: "Context", description: "Context docs, context indexes, and context templates.", matcher: file => file.type === "Context" || /CONTEXT/i.test(file.path) },
+        { id: "pm-daily", icon: "◇", label: "PM Daily", description: "A daily operating slice: map, project log, active tasks, and readiness.", matcher: file => /MAP_OF_PM_2_0|PROJECTS\/PM_2_0|TODO_LIST|READINESS|USE_CASE_INDEX/i.test(file.path) },
+        { id: "onboarding", icon: "→", label: "Onboarding", description: "Start-here and first-use orientation docs.", matcher: file => /START_HERE|README_FIRST|ONBOARD|USE_CASE|MAP_OF_PM/i.test(file.path) }
+      ];
+
+      const defaultPresets = [
+        { id: "pm-daily", label: "PM Daily", view: "pm-daily", type: "All", status: "All", folder: "" },
+        { id: "governance-review", label: "Governance Review", view: "governance", type: "All", status: "All", folder: "Product Management 2.0 - Codex/03_GOVERNANCE", file: "Product Management 2.0 - Codex/03_GOVERNANCE/GOVERNANCE_QUICK_RULES.md" },
+        { id: "ownership-review", label: "Ownership Review", view: "ownership", type: "All", status: "All", folder: "Product Management 2.0 - Codex/03_GOVERNANCE", file: "Product Management 2.0 - Codex/03_GOVERNANCE/OWNERSHIP_REGISTRY.md" },
+        { id: "buildout-work", label: "Buildout Work", view: "buildout", type: "All", status: "All", folder: "Product Management 2.0 - Codex/04_ROLLOUT_AND_TRAINING" },
+        { id: "context-work", label: "Context Work", view: "context", type: "Context", status: "All", folder: "" },
+        { id: "templates-work", label: "Templates Work", view: "templates", type: "Template", status: "All", folder: "" }
+      ];
+
+      const fileSummaries = {
+        "Product Management 2.0 - Codex/MAP_OF_PM_2_0.md": "Top-level map of the PM 2.0 folder system.",
+        "Product Management 2.0 - Codex/01_SHARED_CODEX/USE_CASE_INDEX.md": "Task-based guide to which file to open.",
+        "Product Management 2.0 - Codex/04_ROLLOUT_AND_TRAINING/MASTER_BUILDOUT_TODO_LIST.md": "Active PM 2.0 work items only.",
+        "Product Management 2.0 - Codex/04_ROLLOUT_AND_TRAINING/MVP_V1_READINESS_CHECKLIST.md": "Pilot readiness gates.",
+        "Product Management 2.0 - Codex/04_ROLLOUT_AND_TRAINING/FEEDBACK_LOG.md": "Rollout and pilot feedback capture.",
+        "Product Management 2.0 - Codex/03_GOVERNANCE/GOVERNANCE_QUICK_RULES.md": "Short version of PM 2.0 governance.",
+        "Product Management 2.0 - Codex/03_GOVERNANCE/INFORMATION_PLACEMENT_RULES.md": "Rules for where information belongs.",
+        "Product Management 2.0 - Codex/03_GOVERNANCE/CHANGE_MANAGEMENT_PROCEDURE.md": "How shared and governance changes get reviewed.",
+        "Product Management 2.0 - Codex/03_GOVERNANCE/CONTENT_STEWARDSHIP.md": "One-steward governance rules for meaningful content changes.",
+        "Product Management 2.0 - Codex/03_GOVERNANCE/OWNERSHIP_REGISTRY.md": "Source of truth for file stewards and pending review routing.",
+        "Product Management 2.0 - Codex/01_SHARED_CODEX/context/CONTEXT_FILE_TEMPLATES.md": "Index of context templates.",
+        "Product Management 2.0 - Codex/01_SHARED_CODEX/skills/SKILLS_TODO_LIST.md": "Backlog of future PM skills.",
+        "Product Management 2.0 - Codex/01_SHARED_CODEX/agents/AGENTS_TODO_LIST.md": "Backlog of future PM agents.",
+        "Product Management 2.0 - Codex/01_SHARED_CODEX/templates/TEMPLATES_TODO_LIST.md": "Backlog of PM artifact templates.",
+        "Product Management 2.0 - Codex/01_SHARED_CODEX/examples/EXAMPLES_TODO_LIST.md": "Backlog of future examples.",
+        "PROJECTS/PM_2_0.md": "Living project log for PM 2.0.",
+        "CHANGELOG.md": "Recent repo changes shown on the home page."
+      };
+
+      function loadState() {
+        try {
+          const state = JSON.parse(localStorage.getItem(storageKey) || "{}");
+          showRaw = Boolean(state.showRaw);
+          pmOnly = Boolean(state.pmOnly);
+          backlogOnly = Boolean(state.backlogOnly);
+          activeType = state.activeType || "All";
+          activeStatus = state.activeStatus || "All";
+          activeView = state.activeView || "all";
+          activeFolder = state.activeFolder || "";
+          sortMode = state.sortMode || "path";
+          searchScope = ["all", "folder", "view", "contents", "headings", "tasks", "decisions", "templates"].includes(state.searchScope) ? state.searchScope : "all";
+          selectedNavPath = state.selectedNavPath || "";
+          activeTab = ["tools", "tree"].includes(state.activeTab) ? state.activeTab : "tree";
+          hiddenAdvancedFilter = state.hiddenAdvancedFilter || "";
+          workspaceProfile = state.workspaceProfile || "power";
+          roleProfile = state.roleProfile || "generalist";
+          pilotProfile = state.pilotProfile || "default";
+          iconRail = Boolean(state.iconRail);
+          labelsCollapsed = Boolean(state.labelsCollapsed);
+          simpleMode = Boolean(state.simpleMode);
+          searchEl.value = state.searchQuery || "";
+          searchScopeEl.value = searchScope;
+          workspaceProfileEl.value = workspaceProfile;
+          roleProfileEl.value = roleProfile;
+          pilotProfileEl.value = pilotProfile;
+          customSmartViews = Array.isArray(state.customSmartViews) ? state.customSmartViews : [];
+          savedPresets = Array.isArray(state.savedPresets) ? state.savedPresets : [];
+          usageTelemetry = state.usageTelemetry && typeof state.usageTelemetry === "object" ? state.usageTelemetry : {};
+          sidebarHidden = Boolean(state.sidebarHidden);
+          wideMode = Boolean(state.wideMode);
+          tocChangelogOpen = Boolean(state.tocChangelogOpen);
+          if (Array.isArray(state.collapsedFolders)) {
+            state.collapsedFolders.forEach(folder => collapsedFolders.add(folder));
+          }
+          if (Array.isArray(state.collapsedSections)) {
+            state.collapsedSections.forEach(section => collapsedSections.add(section));
+          } else {
+            ["filters", "tasks", "layout"].forEach(section => collapsedSections.add(section));
+          }
+          if (state.activePath) activePath = state.activePath;
+        } catch {
+          // Ignore corrupt local state and start fresh.
+        }
+      }
+
+      function saveState() {
+        localStorage.setItem(storageKey, JSON.stringify({
+          activePath,
+          showRaw,
+          pmOnly,
+          backlogOnly,
+          activeType,
+          activeStatus,
+          activeView,
+          activeFolder,
+          sortMode,
+          searchScope,
+          selectedNavPath,
+          activeTab,
+          hiddenAdvancedFilter,
+          workspaceProfile,
+          roleProfile,
+          pilotProfile,
+          iconRail,
+          labelsCollapsed,
+          simpleMode,
+          searchQuery: searchEl.value,
+          customSmartViews,
+          savedPresets,
+          usageTelemetry,
+          sidebarHidden,
+          wideMode,
+          tocChangelogOpen,
+          collapsedFolders: [...collapsedFolders],
+          collapsedSections: [...collapsedSections]
+        }));
+      }
+
+      function escapeHtml(value) {
+        return String(value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      function trackUsage(key) {
+        usageTelemetry[key] = (usageTelemetry[key] || 0) + 1;
+      }
+
+      function smartViews() {
+        const custom = customSmartViews.map(view => ({
+          ...view,
+          icon: view.icon || "+",
+          matcher: file => fuzzyMatch(file.searchText || "", view.query || "")
+        }));
+        return [...baseSmartViews, ...custom];
+      }
+
+      function currentSmartView() {
+        return smartViews().find(view => view.id === activeView) || baseSmartViews[0];
+      }
+
+      function defaultFileForView(viewId) {
+        const view = smartViews().find(item => item.id === viewId);
+        if (view?.defaultFile && fileByPath(view.defaultFile)) return view.defaultFile;
+        const match = sortedFiles(files.filter(file => viewMatches(file, viewId)))[0];
+        return match?.path || "";
+      }
+
+      function viewMatches(file, viewId = activeView) {
+        const view = smartViews().find(item => item.id === viewId) || baseSmartViews[0];
+        return view.matcher(file);
+      }
+
+      function normalizeSearch(value) {
+        return String(value || "").toLowerCase().replace(/[_/.-]+/g, " ").replace(/\s+/g, " ").trim();
+      }
+
+      function fuzzyMatch(text, query) {
+        const haystack = normalizeSearch(text);
+        const needle = normalizeSearch(query);
+        if (!needle) return true;
+        if (haystack.includes(needle)) return true;
+        let cursor = 0;
+        for (const char of needle) {
+          cursor = haystack.indexOf(char, cursor);
+          if (cursor < 0) return false;
+          cursor += 1;
+        }
+        return true;
+      }
+
+      function rankFile(file, query) {
+        if (!query) return file.importanceScore || 0;
+        const needle = normalizeSearch(query);
+        const title = normalizeSearch(file.title);
+        const path = normalizeSearch(file.path);
+        let score = file.importanceScore || 0;
+        if (title === needle) score += 1000;
+        if (title.startsWith(needle)) score += 500;
+        if (path.includes(needle)) score += 150;
+        if (normalizeSearch(file.preview).includes(needle)) score += 40;
+        if (fuzzyMatch(file.searchText, needle)) score += 20;
+        return score;
+      }
+
+      function highlightMatch(value) {
+        const query = searchEl.value.trim();
+        const html = escapeHtml(value);
+        if (!query || query.length < 2) return html;
+        const safe = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        return html.replace(new RegExp(`(${safe})`, "ig"), '<mark class="nav-match">$1</mark>');
+      }
+
+      function extractHeadingsFromPreview(content) {
+        return String(content || "")
+          .split("\n")
+          .filter(line => /^#{1,3}\s+/.test(line.trim()))
+          .map(line => line.replace(/^#{1,3}\s+/, "").replace(/`|\*/g, "").trim())
+          .filter(Boolean);
+      }
+
+      function taskRows(status = "", limit = 100) {
+        const rows = [];
+        files.forEach(file => {
+          String(file.preview || "").split("\n").forEach((line, lineIndex) => {
+            const hasTask = /\b(TODO|IN_PROGRESS|PAUSED)\b|\[[ xX-]\]/.test(line);
+            if (!hasTask) return;
+            const foundStatus = line.includes("IN_PROGRESS") ? "IN_PROGRESS" : line.includes("PAUSED") ? "PAUSED" : "TODO";
+            if (status && foundStatus !== status) return;
+            const cells = line.replace(/^\||\|$/g, "").split("|").map(cell => cell.trim()).filter(Boolean);
+            rows.push({
+              file,
+              status: foundStatus,
+              priority: /P0|P1|high|urgent/i.test(line) ? "High" : /P2|medium/i.test(line) ? "Medium" : "Normal",
+              line: lineIndex + 1,
+              text: (cells.length > 1 ? cells.slice(0, 4).join(" - ") : line.replace(/^[-*]\s*/, "")).slice(0, 180)
+            });
+          });
+        });
+        return rows.slice(0, limit);
+      }
+
+      function folderAlias(folderPath) {
+        const aliases = {
+          "Product Management 2.0 - Codex": "PM 2.0",
+          "Product Management 2.0 - Codex/01_SHARED_CODEX": "Shared Codex",
+          "Product Management 2.0 - Codex/03_GOVERNANCE": "Governance",
+          "Product Management 2.0 - Codex/04_ROLLOUT_AND_TRAINING": "Rollout",
+          "Product Management 2.0 - Codex/01_SHARED_CODEX/templates": "Templates",
+          "Product Management 2.0 - Codex/01_SHARED_CODEX/context": "Context"
+        };
+        return aliases[folderPath] || formatName(folderPath.split("/").pop() || folderPath);
+      }
+
+      function pathAlias(filePath) {
+        const aliases = {
+          "Product Management 2.0 - Codex/MAP_OF_PM_2_0.md": "PM 2.0 Map",
+          "Product Management 2.0 - Codex/04_ROLLOUT_AND_TRAINING/MASTER_BUILDOUT_TODO_LIST.md": "Master Buildout",
+          "PROJECTS/PM_2_0.md": "Project Log"
+        };
+        return aliases[filePath] || formatTitle(filePath);
+      }
+
+      function inlineMarkdown(value) {
+        let html = escapeHtml(value);
+        html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_match, label, target) => {
+          const filePath = resolveFileReference(target);
+          if (filePath) return `<button class="inline-file-link" type="button" data-file-open="${escapeHtml(filePath)}">${label}</button>`;
+          return `<a href="${target}" target="_blank" rel="noreferrer">${label}</a>`;
+        });
+        html = html.replace(/`([^`]+)`/g, (_match, code) => {
+          const filePath = resolveFileReference(code);
+          if (filePath) return `<button class="inline-file-link code-link" type="button" data-file-open="${escapeHtml(filePath)}">${code}</button>`;
+          return `<code>${code}</code>`;
+        });
+        html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        html = html.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+        html = html.replace(/\bTODO\b/g, '<span class="status-pill status-todo">TODO</span>');
+        html = html.replace(/\bIN_PROGRESS\b/g, '<span class="status-pill status-progress">IN_PROGRESS</span>');
+        html = html.replace(/\bPAUSED\b/g, '<span class="status-pill status-paused">PAUSED</span>');
+        return html;
+      }
+
+      function plainInlineText(value) {
+        return String(value || "")
+          .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+          .replace(/[`*_]/g, "")
+          .trim();
+      }
+
+      function compactTimestamp(value) {
+        const raw = String(value || "").trim();
+        const match = /^(\d{4})-(\d{2})-(\d{2})(?:\s+(\d{2}:\d{2})\s+([A-Z]{2,4}))?$/.exec(raw);
+        if (!match) return raw;
+        const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+        const day = Number.isNaN(date.getTime()) ? raw.slice(0, 10) : date.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+        return match[4] ? `${day} · ${match[4]}` : day;
+      }
+
+      function resolveFileReference(reference) {
+        const raw = String(reference || "").trim().replace(/^\.?\//, "");
+        if (!raw || raw.startsWith("http") || raw.startsWith("#")) return "";
+        const withoutAnchor = raw.split("#")[0];
+        const candidates = [
+          withoutAnchor,
+          `Product Management 2.0 - Codex/03_GOVERNANCE/${withoutAnchor}`,
+          `Product Management 2.0 - Codex/03_GOVERNANCE/taxonomy/${withoutAnchor}`,
+          `Product Management 2.0 - Codex/${withoutAnchor}`
+        ];
+        if (activePath) {
+          const activeFolder = activePath.split("/").slice(0, -1).join("/");
+          candidates.unshift(`${activeFolder}/${withoutAnchor}`);
+        }
+        const match = candidates.find(candidate => fileByPath(candidate));
+        return match || "";
+      }
+
+      function slugify(value, index) {
+        const slug = String(value || "")
+          .toLowerCase()
+          .replace(/`|\*|_/g, "")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "");
+        return slug || `section-${index}`;
+      }
+
+      function renderTable(lines, start) {
+        const tableLines = [];
+        let index = start;
+        while (index < lines.length && /^\|.*\|$/.test(lines[index].trim())) {
+          tableLines.push(lines[index].trim());
+          index += 1;
+        }
+        if (tableLines.length < 2) return null;
+
+        const rows = tableLines
+          .filter((line, rowIndex) => rowIndex !== 1 || !/^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$/.test(line))
+          .map(line => line.replace(/^\||\|$/g, "").split("|").map(cell => inlineMarkdown(cell.trim())));
+        const head = rows[0] || [];
+        const body = rows.slice(1);
+        const html = `<table><thead><tr>${head.map(cell => `<th>${cell}</th>`).join("")}</tr></thead><tbody>${body.map(row => {
+          const rowText = row.join(" ");
+          const rowClass = rowText.includes("IN_PROGRESS") ? "row-progress" : rowText.includes("PAUSED") ? "row-paused" : rowText.includes("TODO") ? "row-todo" : "";
+          return `<tr class="${rowClass}">${row.map(cell => `<td>${cell}</td>`).join("")}</tr>`;
+        }).join("")}</tbody></table>`;
+        return { html, next: index };
+      }
+
+      function renderMarkdown(markdown) {
+        const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+        const blocks = [];
+        currentHeadings = [];
+        let paragraph = [];
+        let list = null;
+        let inCode = false;
+        let codeLines = [];
+
+        function flushParagraph() {
+          if (!paragraph.length) return;
+          blocks.push(`<p>${inlineMarkdown(paragraph.join(" "))}</p>`);
+          paragraph = [];
+        }
+
+        function flushList() {
+          if (!list) return;
+          blocks.push(`<${list.type}>${list.items.map(item => `<li>${inlineMarkdown(item)}</li>`).join("")}</${list.type}>`);
+          list = null;
+        }
+
+        for (let i = 0; i < lines.length; i += 1) {
+          const line = lines[i];
+          const trimmed = line.trim();
+
+          if (trimmed.startsWith("```")) {
+            if (inCode) {
+              blocks.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
+              inCode = false;
+              codeLines = [];
+            } else {
+              flushParagraph();
+              flushList();
+              inCode = true;
+            }
+            continue;
+          }
+
+          if (inCode) {
+            codeLines.push(line);
+            continue;
+          }
+
+          if (!trimmed) {
+            flushParagraph();
+            flushList();
+            continue;
+          }
+
+          if (/^\|.*\|$/.test(trimmed) && i + 1 < lines.length && /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$/.test(lines[i + 1].trim())) {
+            flushParagraph();
+            flushList();
+            const table = renderTable(lines, i);
+            if (table) {
+              blocks.push(table.html);
+              i = table.next - 1;
+              continue;
+            }
+          }
+
+          const heading = /^(#{1,3})\s+(.+)$/.exec(trimmed);
+          if (heading) {
+            flushParagraph();
+            flushList();
+            const level = heading[1].length;
+            const text = heading[2];
+            const id = slugify(text, currentHeadings.length + 1);
+            currentHeadings.push({ id, level, text });
+            blocks.push(`<h${level} id="${escapeHtml(id)}"><span class="heading-row"><span>${inlineMarkdown(text)}</span><button class="heading-copy" type="button" data-copy-section="${escapeHtml(id)}">Copy</button></span></h${level}>`);
+            continue;
+          }
+
+          const ordered = /^\d+\.\s+(.+)$/.exec(trimmed);
+          if (ordered) {
+            flushParagraph();
+            if (!list || list.type !== "ol") {
+              flushList();
+              list = { type: "ol", items: [] };
+            }
+            list.items.push(ordered[1]);
+            continue;
+          }
+
+          const unordered = /^[-*]\s+(.+)$/.exec(trimmed);
+          if (unordered) {
+            flushParagraph();
+            if (!list || list.type !== "ul") {
+              flushList();
+              list = { type: "ul", items: [] };
+            }
+            list.items.push(unordered[1]);
+            continue;
+          }
+
+          paragraph.push(trimmed);
+        }
+
+        flushParagraph();
+        flushList();
+        if (inCode) blocks.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
+        return blocks.join("\n");
+      }
+
+      function filteredFiles() {
+        const query = searchEl.value.trim();
+        let scope = pmOnly ? files.filter(file => file.path.startsWith("Product Management 2.0 - Codex/")) : files;
+        const shouldApplyFolder = activeFolder && searchScope !== "all";
+        if (shouldApplyFolder || (activeFolder && searchScope !== "view")) {
+          scope = scope.filter(file => file.path.startsWith(`${activeFolder}/`));
+        }
+        if (backlogOnly) {
+          scope = scope.filter(file => /TODO_LIST|BACKLOG|READINESS|FEEDBACK|PM_2_0/.test(file.name) || file.path.endsWith("PROJECTS/PM_2_0.md"));
+        }
+        scope = scope.filter(file => viewMatches(file));
+        if (activeType !== "All") {
+          scope = scope.filter(file => fileType(file) === activeType);
+        }
+        if (activeStatus !== "All") {
+          scope = scope.filter(file => file.statuses.includes(activeStatus));
+        }
+        if (hiddenAdvancedFilter === "operating") scope = scope.filter(file => /README|MAP|INDEX|RULES|PLAN|CHECKLIST|PM_2_0/i.test(file.name));
+        if (hiddenAdvancedFilter === "templates") scope = scope.filter(file => file.type === "Template");
+        if (hiddenAdvancedFilter === "logs") scope = scope.filter(file => /\/logs\/|LOG/i.test(file.path));
+        if (hiddenAdvancedFilter === "governance") scope = scope.filter(file => file.type === "Governance" || file.type === "Rule");
+        if (hiddenAdvancedFilter === "ownership") scope = scope.filter(file => /OWNERSHIP|STEWARDSHIP|CHANGE_MANAGEMENT|CHANGE_REQUEST/i.test(file.path));
+        if (hiddenAdvancedFilter === "pm20") scope = scope.filter(file => file.path.startsWith("Product Management 2.0 - Codex/"));
+        if (hiddenAdvancedFilter === "hide-noisy") scope = scope.filter(file => !/TODO_LIST|DO_NOT_BUILD|KNOWN_GAPS|LOCAL_OVERRIDE_LOG/i.test(file.name));
+        if (searchScope === "folder" && activeFolder) scope = scope.filter(file => file.path.startsWith(`${activeFolder}/`));
+        if (searchScope === "templates") scope = scope.filter(file => file.type === "Template");
+        if (!query) return scope;
+        return scope
+          .filter(file => {
+            if (searchScope === "contents") return fuzzyMatch(file.preview, query);
+            if (searchScope === "headings") return fuzzyMatch(file.headings.join(" "), query);
+            if (searchScope === "tasks") return fuzzyMatch(file.tasksText, query);
+            if (searchScope === "decisions") return fuzzyMatch(file.decisionsText, query);
+            return fuzzyMatch(file.searchText, query);
+          })
+          .sort((a, b) => rankFile(b, query) - rankFile(a, query));
+      }
+
+      function sortedFiles(fileEntries) {
+        const entries = [...fileEntries];
+        if (sortMode === "title") return entries.sort((a, b) => a.title.localeCompare(b.title));
+        if (sortMode === "type") return entries.sort((a, b) => `${a.type} ${a.title}`.localeCompare(`${b.type} ${b.title}`));
+        if (sortMode === "modified") return entries.sort((a, b) => (b.activityScore || 0) - (a.activityScore || 0));
+        return entries.sort((a, b) => a.path.localeCompare(b.path));
+      }
+
+      function fileType(file) {
+        const path = file.path.toLowerCase();
+        const name = file.name.toLowerCase();
+        if (name.includes("template")) return "Template";
+        if (name.includes("todo") || name.includes("backlog") || name.includes("readiness")) return "Backlog";
+        if (name.includes("changelog") || name.includes("log")) return "Log";
+        if (path.includes("/rules/") || name.includes("rules")) return "Rule";
+        if (path.includes("/governance/")) return "Governance";
+        if (path.includes("/context/")) return "Context";
+        if (path.includes("/references/")) return "Reference";
+        if (path.includes("/agents/")) return "Agent";
+        if (path.includes("/skills/")) return "Skill";
+        if (path.includes("/rollout")) return "Rollout";
+        return "File";
+      }
+
+      function summaryFor(file) {
+        if (fileSummaries[file.path]) return fileSummaries[file.path];
+        const clean = file.title.toLowerCase();
+        return `Open ${clean}.`;
+      }
+
+      function formatName(value) {
+        return value
+          .replace(/\.md$/i, "")
+          .replace(/[_-]+/g, " ")
+          .replace(/\s+/g, " ")
+          .replace(/\b(\d+) (\d+)\b/g, "$1.$2")
+          .trim()
+          .toLowerCase()
+          .replace(/\b\w/g, letter => letter.toUpperCase())
+          .replace(/\bPm\b/g, "PM")
+          .replace(/\bCodex\b/g, "Codex")
+          .replace(/\bTodo\b/g, "TODO")
+          .replace(/\bMvp\b/g, "MVP")
+          .replace(/\bV1\b/g, "V1");
+      }
+
+      function statusList(content) {
+        const statuses = [];
+        ["TODO", "IN_PROGRESS", "PAUSED"].forEach(status => {
+          if (content.includes(status)) statuses.push(status);
+        });
+        return statuses;
+      }
+
+      function activeFile() {
+        return files.find(file => file.path === activePath);
+      }
+
+      function formatDate(value) {
+        if (!value) return "";
+        const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value));
+        const date = dateOnly
+          ? new Date(Number(dateOnly[1]), Number(dateOnly[2]) - 1, Number(dateOnly[3]))
+          : new Date(value);
+        if (Number.isNaN(date.getTime())) return "";
+        return date.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+      }
+
+      function formatSize(bytes) {
+        if (!Number.isFinite(bytes)) return "";
+        if (bytes < 1024) return `${bytes} B`;
+        return `${Math.round(bytes / 1024)} KB`;
+      }
+
+      function cleanMarkdownCell(value) {
+        return String(value || "")
+          .replace(/`/g, "")
+          .replace(/\*\*/g, "")
+          .trim();
+      }
+
+      function ownershipAssignments() {
+        const registry = files.find(file => file.path.endsWith("03_GOVERNANCE/OWNERSHIP_REGISTRY.md"));
+        const assignments = new Map();
+        if (!registry) return assignments;
+        String(registry.preview || "").split("\n").forEach(line => {
+          if (!line.startsWith("| `")) return;
+          const cells = line.replace(/^\||\|$/g, "").split("|").map(cleanMarkdownCell);
+          if (cells.length < 2 || cells[0] === "File") return;
+          assignments.set(cells[0], cells[1]);
+        });
+        return assignments;
+      }
+
+      function stewardFor(file) {
+        if (!file) return "";
+        const assignments = ownershipAssignments();
+        return assignments.get(file.path) || "";
+      }
+
+      function updateDocMeta(file) {
+        if (!file) {
+          docMetaEl.innerHTML = "";
+          return;
+        }
+        const steward = stewardFor(file);
+        const primary = [
+          ...(file.modifiedAt ? [{ label: formatDate(file.modifiedAt), type: "view", value: "updated", tone: "date" }] : []),
+          ...(steward ? [{ label: `Steward: ${steward}`, type: "steward", value: steward, tone: "steward" }] : [])
+        ];
+        const secondary = [
+          { label: file.type, type: "type", value: file.type, tone: "file" },
+          ...(file.statuses.length ? file.statuses.map(status => ({ label: status, type: "status", value: status, tone: status.toLowerCase().replace("_", "-") })) : [])
+        ];
+        const row = chips => chips.map(chip => `<button class="meta-chip meta-${escapeHtml(chip.tone)}" type="button" data-meta-filter="${escapeHtml(chip.type)}" data-meta-value="${escapeHtml(chip.value)}">${escapeHtml(chip.label)}</button>`).join("");
+        docMetaEl.innerHTML = `<div class="meta-row-line">${row(primary)}</div><div class="meta-row-line">${row(secondary)}</div>`;
+      }
+
+      function decorateFiles(fileEntries) {
+        return fileEntries.map(file => {
+          const title = formatName(file.name);
+          const type = fileType(file);
+          const statuses = statusList(file.preview || "");
+          const headings = extractHeadingsFromPreview(file.preview || "");
+          const tasks = String(file.preview || "").split("\n").filter(line => /\b(TODO|IN_PROGRESS|PAUSED)\b|\[[ xX-]\]/.test(line));
+          const decisions = String(file.preview || "").split("\n").filter(line => /decision|decided|approved|rejected|source needed/i.test(line));
+          const ageDays = Math.max(0, (Date.now() - new Date(file.modifiedAt || 0).getTime()) / (1000 * 60 * 60 * 24));
+          const importanceScore = (fileSummaries[file.path] ? 80 : 0)
+            + (statuses.includes("IN_PROGRESS") ? 45 : 0)
+            + (statuses.includes("TODO") ? 25 : 0)
+            + (type === "Governance" || type === "Rule" ? 18 : 0)
+            + (type === "Template" ? 12 : 0)
+            - Math.min(ageDays, 120) * 0.2;
+          const activityScore = importanceScore + Math.max(0, 45 - ageDays);
+          return {
+            ...file,
+            title,
+            alias: pathAlias(file.path),
+            type,
+            statuses,
+            headings,
+            tasksText: tasks.join(" "),
+            taskCount: tasks.length,
+            decisionsText: decisions.join(" "),
+            importanceScore,
+            activityScore,
+            searchText: `${file.name} ${title} ${file.path} ${summaryFor({ ...file, title, type })} ${type} ${headings.join(" ")} ${file.preview || ""}`
+          };
+        });
+      }
+
+      function fileByPath(filePath) {
+        return files.find(file => file.path === filePath);
+      }
+
+      function renderPathButtons(paths, container, emptyText) {
+        const usable = paths.map(fileByPath).filter(Boolean).slice(0, 6);
+        if (!usable.length) {
+          container.innerHTML = `<span class="file-summary">${escapeHtml(emptyText)}</span>`;
+          return;
+        }
+        container.innerHTML = usable.map(file => (
+          `<button class="mini-button" type="button" data-file-open="${escapeHtml(file.path)}">${escapeHtml(file.title)}</button>`
+        )).join("");
+      }
+
+      function allFolderPaths() {
+        const folders = new Set();
+        files.forEach(file => {
+          const parts = file.path.split("/").slice(0, -1);
+          parts.forEach((_, index) => folders.add(parts.slice(0, index + 1).join("/")));
+        });
+        return [...folders];
+      }
+
+      function resetFilters() {
+        searchEl.value = "";
+        activeView = "all";
+        activeFolder = "";
+        activeType = "All";
+        activeStatus = "All";
+        pmOnly = false;
+        backlogOnly = false;
+        hiddenAdvancedFilter = "";
+        searchScope = "all";
+        searchScopeEl.value = searchScope;
+        renderFileList();
+        saveState();
+      }
+
+      function taskItems(status, limit = 8) {
+        const rows = [];
+        files.forEach(file => {
+          const lines = String(file.preview || "").split("\n");
+          lines.forEach(line => {
+            if (line.includes(`| ${status} |`) || line.includes(`|${status}|`) || line.includes(status)) {
+              const clean = line.replace(/^\||\|$/g, "").split("|").map(cell => cell.trim()).filter(Boolean);
+              if (clean.length > 1) rows.push({ file, text: clean.slice(0, 4).join(" - ") });
+            }
+          });
+        });
+        return rows.slice(0, limit);
+      }
+
+      function splitMarkdownTableRow(line) {
+        return String(line || "").trim().replace(/^\||\|$/g, "").split("|").map(cell => cell.trim());
+      }
+
+      function changelogEntries(limit = 10) {
+        const changelog = fileByPath("CHANGELOG.md");
+        if (!changelog) return [];
+        const entries = String(changelog.preview || "")
+          .split("\n")
+          .filter(line => line.trim().startsWith("|"))
+          .map((line, index) => ({ cells: splitMarkdownTableRow(line), index }))
+          .filter(row => {
+            const [timestamp, change] = row.cells;
+            return /^\d{4}-\d{2}-\d{2}(?:\s+\d{2}:\d{2}\s+[A-Z]{2,4})?$/.test(timestamp || "") && change && !/^---+$/.test(change);
+          })
+          .map(row => ({
+            timestamp: row.cells[0],
+            change: row.cells[1],
+            filesCell: row.cells[2] || "",
+            notes: row.cells[3] || "",
+            index: row.index
+          }))
+          .sort((a, b) => b.timestamp.localeCompare(a.timestamp) || a.index - b.index)
+        return Number.isFinite(limit) ? entries.slice(0, limit) : entries;
+      }
+
+      function changelogMatchesFile(entry, filePath) {
+        if (!entry || !filePath) return false;
+        const cell = String(entry.filesCell || "");
+        const exactRefs = [...cell.matchAll(/`([^`]+)`/g)].map(match => resolveFileReference(match[1]) || match[1]);
+        if (exactRefs.includes(filePath)) return true;
+        const normalizedCell = plainInlineText(cell);
+        const fileName = filePath.split("/").pop();
+        if (normalizedCell.includes(filePath) || normalizedCell.includes(fileName)) return true;
+        if (/Most\s+\.md\s+files/i.test(normalizedCell) && filePath.endsWith(".md")) return true;
+        return false;
+      }
+
+      function fileChangelogEntries(filePath, limit = 3) {
+        return changelogEntries(Infinity)
+          .filter(entry => changelogMatchesFile(entry, filePath))
+          .slice(0, limit);
+      }
+
+      function renderChangelogFileLinks(entry) {
+        return inlineMarkdown(entry.filesCell || "No files listed.");
+      }
+
+      function renderChangelogSection(updatedFiles) {
+        const entries = changelogEntries(10);
+        const changelogFile = fileByPath("CHANGELOG.md");
+        if (entries.length) {
+          return `
+            <h2>Changelog</h2>
+            <p class="dashboard-note">Latest 10 tracked repo changes from ${changelogFile ? `<button class="inline-file-link" type="button" data-file-open="CHANGELOG.md">CHANGELOG.md</button>` : "CHANGELOG.md"}.</p>
+            <table class="changelog-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Change</th>
+                  <th>Files</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${entries.map(entry => `
+                  <tr>
+                    <td><time>${escapeHtml(entry.timestamp)}</time></td>
+                    <td>${inlineMarkdown(entry.change)}</td>
+                    <td>${renderChangelogFileLinks(entry)}</td>
+                    <td>${entry.notes ? inlineMarkdown(entry.notes) : ""}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          `;
+        }
+        return `
+          <h2>Changelog</h2>
+          <p class="dashboard-note">No changelog entries yet. Showing recently updated files until CHANGELOG.md has tracked changes.</p>
+          <div class="dashboard-links">
+            ${updatedFiles.slice(0, 10).map(file => `<button class="quick-link" type="button" data-file-open="${escapeHtml(file.path)}">${escapeHtml(file.title)}</button>`).join("")}
+          </div>
+        `;
+      }
+
+      function applyDisplayState() {
+        appEl.classList.toggle("sidebar-hidden", sidebarHidden);
+        appEl.classList.toggle("icon-rail", iconRail);
+        appEl.classList.toggle("labels-collapsed", labelsCollapsed);
+        contentEl.classList.toggle("fullscreen", sidebarHidden);
+        docShellEl.classList.toggle("wide", wideMode);
+        toggleSidebarButton.textContent = sidebarHidden ? "Show Nav" : "Nav";
+        toggleWidthButton.textContent = wideMode ? "Standard" : "Wide";
+        toggleIconRailButton.setAttribute("aria-pressed", iconRail ? "true" : "false");
+        toggleLabelsButton.textContent = labelsCollapsed ? "Show labels" : "Hide labels";
+        toggleSimpleModeButton.textContent = simpleMode ? "Power mode" : "Simple mode";
+        document.querySelectorAll(".nav-section").forEach(section => {
+          const id = section.dataset.section;
+          const collapsed = collapsedSections.has(id) || (simpleMode && ["filters", "tasks", "layout"].includes(id));
+          section.dataset.collapsed = collapsed ? "true" : "false";
+          const indicator = document.querySelector(`#${id}Toggle`);
+          if (indicator) indicator.textContent = collapsed ? "›" : "⌄";
+        });
+      }
+
+      function renderDashboard() {
+        const activeCount = files.filter(file => file.statuses.includes("IN_PROGRESS")).length;
+        const todoCount = files.filter(file => file.statuses.includes("TODO")).length;
+        const pausedCount = files.filter(file => file.statuses.includes("PAUSED")).length;
+        const activeTasks = taskItems("IN_PROGRESS", 6);
+        const todoTasks = taskItems("TODO", 6);
+        const updated = [...files].filter(file => file.modifiedAt).sort((a, b) => new Date(b.modifiedAt || 0) - new Date(a.modifiedAt || 0)).slice(0, 6);
+        const important = [...files].sort((a, b) => b.importanceScore - a.importanceScore).slice(0, 6);
+        const recommended = important.find(file => file.path !== activePath) || updated[0];
+        const topFolders = [...new Set(files.map(file => file.path.split("/")[0]))].map(folder => ({
+          folder,
+          count: files.filter(file => file.path.startsWith(`${folder}/`) || file.path === folder).length,
+          smart: files.filter(file => (file.path.startsWith(`${folder}/`) || file.path === folder) && viewMatches(file)).length
+        }));
+        currentHeadings = [];
+        tocEl.hidden = true;
+        docMetaEl.innerHTML = "";
+        titleEl.textContent = "PM 2.0 Workspace";
+        pathEl.textContent = "Choose a file, jump into active work, or use filters to narrow the system.";
+        pathEl.hidden = false;
+        breadcrumbEl.innerHTML = "";
+        emptyEl.hidden = true;
+        viewerEl.hidden = false;
+        viewerShellEl.classList.add("dashboard-view");
+        viewerEl.className = "markdown";
+        viewerEl.innerHTML = `
+          <div class="dashboard">
+            <div class="dashboard-grid">
+              <div class="dashboard-card"><strong>${files.length}</strong><span>Total files</span></div>
+              <div class="dashboard-card"><strong>${todoCount}</strong><span>Files with TODO</span></div>
+              <div class="dashboard-card"><strong>${activeCount}</strong><span>Files in progress</span></div>
+            </div>
+            <h2>Start Here</h2>
+            <div class="dashboard-links">
+              ${important.slice(0, 4).map(file => `<button class="quick-link" type="button" data-file-open="${escapeHtml(file.path)}">${escapeHtml(file.title)}</button>`).join("")}
+            </div>
+            <h2>Continue Where You Left Off</h2>
+            <p>${activePath ? `Last open: <button class="quick-link" type="button" data-file-open="${escapeHtml(activePath)}">${escapeHtml(formatTitle(activePath))}</button>` : "Open any file and it will become your continuation point."}</p>
+            ${recommended ? `<p>Recommended next file: <button class="quick-link" type="button" data-file-open="${escapeHtml(recommended.path)}">${escapeHtml(recommended.title)}</button></p>` : ""}
+            <h2>Smart Views</h2>
+            <div class="dashboard-links">
+              <button class="quick-link" type="button" data-set-view="active">Active Work</button>
+              <button class="quick-link" type="button" data-set-view="backlogs">Backlogs</button>
+              <button class="quick-link" type="button" data-set-view="templates">Templates</button>
+              <button class="quick-link" type="button" data-set-view="governance">Governance</button>
+            </div>
+            <h2>Most Important Files</h2>
+            <div class="dashboard-links">
+              ${important.map(file => `<button class="quick-link" type="button" data-file-open="${escapeHtml(file.path)}">${escapeHtml(file.title)}</button>`).join("")}
+            </div>
+            <h2>Backlog Signal</h2>
+            <p><span class="status-pill status-todo">TODO</span> appears in ${todoCount} files. <span class="status-pill status-progress">IN_PROGRESS</span> appears in ${activeCount} files. <span class="status-pill status-paused">PAUSED</span> appears in ${pausedCount} files.</p>
+            <h2>Folder Map</h2>
+            <div class="dashboard-grid">
+              ${topFolders.map(item => `<div class="dashboard-card"><strong>${item.count}</strong><span>${escapeHtml(folderAlias(item.folder))} files · ${item.smart} in this smart view</span></div>`).join("")}
+            </div>
+            <h2>Active Work</h2>
+            <div class="task-list">
+              ${(activeTasks.length ? activeTasks : todoTasks).map(item => `<button class="task-card" type="button" data-file-open="${escapeHtml(item.file.path)}"><strong>${escapeHtml(item.file.title)}</strong><span>${escapeHtml(item.text)}</span></button>`).join("")}
+            </div>
+            <h2>Recently Updated</h2>
+            <div class="dashboard-links">
+              ${updated.map(file => `<button class="quick-link" type="button" data-file-open="${escapeHtml(file.path)}">${escapeHtml(file.title)}</button>`).join("")}
+            </div>
+            ${renderChangelogSection(updated)}
+          </div>
+        `;
+      }
+
+      function renderNavTabs() {
+        navTabsEl.innerHTML = navTabs.map(tab => (
+          `<button class="nav-tab" type="button" data-nav-tab="${escapeHtml(tab.id)}" aria-pressed="${tab.id === activeTab ? "true" : "false"}">${escapeHtml(tab.label)}</button>`
+        )).join("");
+        document.querySelectorAll("[data-panel]").forEach(panel => {
+          panel.hidden = panel.dataset.panel !== activeTab;
+        });
+      }
+
+      function renderSmartViews() {
+        const viewCounts = new Map();
+        smartViews().forEach(view => {
+          viewCounts.set(view.id, files.filter(file => view.matcher(file)).length);
+        });
+        smartViewsEl.innerHTML = smartViews().map(view => (
+          `<button class="smart-view" type="button" data-view="${escapeHtml(view.id)}" aria-pressed="${view.id === activeView ? "true" : "false"}" title="${escapeHtml(view.description || "")}">
+            <span class="view-label">${escapeHtml(view.icon || "○")} ${escapeHtml(view.label)}</span>
+            <span class="view-count">${viewCounts.get(view.id) || 0}</span>
+          </button>`
+        )).join("");
+        const active = currentSmartView();
+        activeSmartHeaderEl.innerHTML = `<strong>${escapeHtml(active.icon || "○")} ${escapeHtml(active.label)}</strong><span>${escapeHtml(active.description || "Custom smart view.")}</span>`;
+      }
+
+      function renderPresets() {
+        const presets = [...defaultPresets, ...savedPresets];
+        presetRowEl.innerHTML = presets.map(preset => (
+          `<button class="micro-button" type="button" data-preset="${escapeHtml(preset.id)}">${escapeHtml(preset.label)}</button>`
+        )).join("");
+      }
+
+      function renderQuickLinks() {
+        const recommended = sortedFiles(files.filter(file => viewMatches(file))).slice(0, 4);
+        const defaults = [
+          "Product Management 2.0 - Codex/MAP_OF_PM_2_0.md",
+          "Product Management 2.0 - Codex/01_SHARED_CODEX/USE_CASE_INDEX.md",
+          "Product Management 2.0 - Codex/04_ROLLOUT_AND_TRAINING/MASTER_BUILDOUT_TODO_LIST.md",
+          "Product Management 2.0 - Codex/04_ROLLOUT_AND_TRAINING/MVP_V1_READINESS_CHECKLIST.md",
+          "Product Management 2.0 - Codex/03_GOVERNANCE/GOVERNANCE_QUICK_RULES.md",
+          "Product Management 2.0 - Codex/03_GOVERNANCE/OWNERSHIP_REGISTRY.md",
+          "PROJECTS/PM_2_0.md"
+        ].map(fileByPath).filter(Boolean);
+        const links = [...recommended, ...defaults].filter((file, index, list) => list.findIndex(item => item.path === file.path) === index).slice(0, 6);
+        quickLinksEl.innerHTML = links.map(file => `<button class="quick-link" type="button" data-file-open="${escapeHtml(file.path)}">${escapeHtml(file.alias || file.title)}</button>`).join("");
+      }
+
+      function applyPreset(preset) {
+        activeView = preset.view || "all";
+        activeType = preset.type || "All";
+        activeStatus = preset.status || "All";
+        activeFolder = preset.folder || "";
+        searchEl.value = preset.search || "";
+        searchScope = preset.searchScope || "all";
+        searchScopeEl.value = searchScope;
+        collapsedFolders.clear();
+        trackUsage(`preset:${preset.id}`);
+        renderFileList();
+        saveState();
+        const target = preset.file && fileByPath(preset.file) ? preset.file : defaultFileForView(activeView);
+        if (target) openFile(target);
+      }
+
+      function renderAdvancedFilters() {
+        const filters = [
+          ["hide-noisy", "Hide noisy files"],
+          ["operating", "Operating docs"],
+          ["templates", "Only templates"],
+          ["logs", "Only logs"],
+          ["governance", "Only governance"],
+          ["ownership", "Only ownership"],
+          ["pm20", "Only PM 2.0"]
+        ];
+        advancedFiltersEl.innerHTML = filters.map(([value, label]) => (
+          `<button class="micro-button" type="button" data-advanced-filter="${value}" aria-pressed="${hiddenAdvancedFilter === value ? "true" : "false"}">${label}</button>`
+        )).join("");
+      }
+
+      function renderTaskPanel() {
+        const query = searchEl.value.trim();
+        const rows = taskRows("", 80).filter(row => !query || searchScope !== "tasks" || fuzzyMatch(`${row.text} ${row.file.title} ${row.file.path}`, query));
+        const grouped = ["IN_PROGRESS", "TODO", "PAUSED"].map(status => ({
+          status,
+          rows: rows.filter(row => row.status === status).slice(0, 5)
+        }));
+        taskPanelEl.innerHTML = `
+          <div class="search-options">
+            <select class="select" id="taskGrouping" aria-label="Task grouping">
+              <option>Group by status</option>
+              <option>Group by file</option>
+              <option>Group by folder</option>
+              <option>Group by priority</option>
+            </select>
+            <input class="tiny-input" id="taskSearch" type="search" placeholder="Task search">
+          </div>
+          ${grouped.map(group => `
+            <span class="eyebrow filter-label">${group.status.replace("_", " ")} ${group.rows.length ? `(${group.rows.length})` : ""}</span>
+            ${group.rows.length ? group.rows.map(row => `
+              <button class="task-row" type="button" data-file-open="${escapeHtml(row.file.path)}" title="Jump to source: ${escapeHtml(row.file.path)}">
+                <strong>${escapeHtml(row.file.title)} · ${escapeHtml(row.priority)}</strong>
+                <span>${escapeHtml(row.text)}</span>
+              </button>
+            `).join("") : `<span class="file-summary">No ${escapeHtml(group.status)} tasks found.</span>`}
+          `).join("")}
+        `;
+      }
+
+      function countFiles(node) {
+        return node.files.length + [...node.folders.values()].reduce((sum, child) => sum + countFiles(child), 0);
+      }
+
+      function folderFiles(node) {
+        return [...node.files, ...[...node.folders.values()].flatMap(folderFiles)];
+      }
+
+      function folderMeta(node) {
+        const nodeFiles = folderFiles(node);
+        const types = [...new Set(nodeFiles.map(file => file.type))].slice(0, 3);
+        const todoCount = nodeFiles.filter(file => file.statuses.includes("TODO")).length;
+        const staleCount = nodeFiles.filter(file => Date.now() - new Date(file.modifiedAt || 0).getTime() > 1000 * 60 * 60 * 24 * 60).length;
+        const newest = nodeFiles
+          .filter(file => file.modifiedAt)
+          .sort((a, b) => new Date(b.modifiedAt || 0) - new Date(a.modifiedAt || 0))[0];
+        const health = todoCount > 2 ? "needs work" : staleCount > Math.max(2, nodeFiles.length / 2) ? "stale" : "healthy";
+        return {
+          types,
+          todoCount,
+          staleCount,
+          newestDate: newest ? formatDate(newest.modifiedAt) : "",
+          health,
+          preview: nodeFiles.slice(0, 3).map(file => file.title).join(", ")
+        };
+      }
+
+      function buildTree(fileEntries) {
+        const root = { name: "", path: "", folders: new Map(), files: [] };
+        sortedFiles(fileEntries).forEach(file => {
+          const parts = file.path.split("/");
+          let node = root;
+          parts.slice(0, -1).forEach(part => {
+            const nextPath = node.path ? `${node.path}/${part}` : part;
+            if (!node.folders.has(part)) node.folders.set(part, { name: part, path: nextPath, folders: new Map(), files: [] });
+            node = node.folders.get(part);
+          });
+          node.files.push(file);
+        });
+        return root;
+      }
+
+      function renderTreeNode(node, depth = 0) {
+        const folderEntries = [...node.folders.values()].sort((a, b) => a.name.localeCompare(b.name));
+        const fileEntries = sortedFiles(node.files);
+
+        const folders = folderEntries.map(folder => {
+          const isOpen = !collapsedFolders.has(folder.path);
+          const meta = folderMeta(folder);
+          const isFocused = activeFolder === folder.path;
+          return `
+            <div class="tree-node">
+              <button class="folder-row ${isFocused ? "is-focused" : ""}" type="button" data-folder="${escapeHtml(folder.path)}" data-open="${isOpen}" title="${escapeHtml(meta.preview)}">
+                <span class="folder-toggle">⌄</span>
+                <span class="folder-name">${highlightMatch(folderAlias(folder.path))}</span>
+                <span class="folder-count">${countFiles(folder)}</span>
+              </button>
+              <div class="folder-meta">
+                <span class="badge">${escapeHtml(meta.health)}</span>
+                ${meta.todoCount ? `<span class="badge">needs work ${meta.todoCount}</span>` : ""}
+                ${meta.staleCount ? `<span class="badge">stale ${meta.staleCount}</span>` : ""}
+                ${meta.newestDate ? `<span class="badge">updated ${escapeHtml(meta.newestDate)}</span>` : ""}
+                ${meta.types.map(type => `<span class="badge">${escapeHtml(type)}</span>`).join("")}
+                <span class="folder-preview">${escapeHtml(meta.preview)}</span>
+              </div>
+              <div class="tree-children" ${isOpen ? "" : "hidden"}>
+                ${renderTreeNode(folder, depth + 1)}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const fileButtons = fileEntries.map(file => `
+          <button class="file-button type-${escapeHtml(file.type.toLowerCase())}" type="button" data-path="${escapeHtml(file.path)}" aria-current="${file.path === activePath ? "true" : "false"}" data-selected="${file.path === selectedNavPath ? "true" : "false"}" title="${escapeHtml(summaryFor(file))} Updated ${escapeHtml(formatDate(file.modifiedAt))}">
+            <span class="file-name"><span class="file-icon">${escapeHtml(iconFor(file))}</span><span class="file-label">${highlightMatch(file.alias || file.title)}</span></span>
+            <span class="file-preview-row">
+              <span class="file-type">${escapeHtml(file.type)}</span>
+              ${file.statuses.map(status => `<span class="badge">${escapeHtml(status)}</span>`).join("")}
+              ${file.taskCount ? `<span class="badge">${file.taskCount} tasks</span>` : ""}
+              ${file.modifiedAt ? `<span class="badge">${escapeHtml(formatDate(file.modifiedAt))}</span>` : ""}
+              ${indicatorBadges(file)}
+            </span>
+          </button>
+        `).join("");
+
+        return `${folders}${fileButtons}`;
+      }
+
+      function indicatorBadges(file) {
+        const content = file.preview || "";
+        const badges = [];
+        const stale = Date.now() - new Date(file.modifiedAt || 0).getTime() > 1000 * 60 * 60 * 24 * 60;
+        if (stale) badges.push("stale");
+        if (file.type === "Template" && content.length < 900) badges.push("empty template");
+        if (/source needed|citation needed|TBD source/i.test(content)) badges.push("source needed");
+        if (/ready to use|production ready|approved/i.test(content)) badges.push("ready to use");
+        if (/draft only|do not use|draft/i.test(content)) badges.push("draft only");
+        return badges.map(badge => `<span class="badge">${escapeHtml(badge)}</span>`).join("");
+      }
+
+      function renderFileList() {
+        const visible = filteredFiles();
+        countEl.textContent = `${visible.length} of ${files.length} files`;
+        focusButton.textContent = pmOnly ? "Show all files" : "PM 2.0 only";
+        backlogButton.textContent = backlogOnly ? "Show full tree" : "Backlog only";
+        if (!visible.length) {
+          const suggestion = typoSuggestion(searchEl.value.trim());
+          fileListEl.innerHTML = `<div class="no-results"><strong>No results.</strong><br>Try a broader scope, clear filters, or ${suggestion ? `search for "${escapeHtml(suggestion)}"` : "use PM Daily / Governance Review presets"}.</div>`;
+        } else {
+          if (!selectedNavPath || !visible.some(file => file.path === selectedNavPath)) selectedNavPath = visible[0]?.path || "";
+          fileListEl.innerHTML = renderTreeNode(buildTree(visible));
+        }
+        renderSmartViews();
+        renderPresets();
+        renderQuickLinks();
+        renderNavTabs();
+        renderAdvancedFilters();
+        renderTaskPanel();
+        updateFilterStates();
+        renderActiveFilters();
+        applyDisplayState();
+        keepActiveFileVisible();
+      }
+
+      function typoSuggestion(query) {
+        if (!query || query.length < 3) return "";
+        const terms = files.flatMap(file => [file.title, file.type, ...file.path.split("/")]).map(normalizeSearch);
+        return terms.find(term => fuzzyMatch(term, query) || fuzzyMatch(query, term)) || "";
+      }
+
+      function keepActiveFileVisible() {
+        requestAnimationFrame(() => {
+          const escapeSelector = window.CSS?.escape || (value => String(value).replace(/["\\]/g, "\\$&"));
+          const active = fileListEl.querySelector(`[data-path="${escapeSelector(activePath || selectedNavPath)}"]`);
+          active?.scrollIntoView({ block: "nearest" });
+        });
+      }
+
+      function iconFor(file) {
+        const type = file.type || fileType(file);
+        if (type === "Backlog") return "!";
+        if (type === "Template") return "#";
+        if (type === "Governance" || type === "Rule") return "§";
+        if (type === "Context") return "@";
+        if (type === "Skill" || type === "Agent") return "*";
+        if (type === "Reference") return "+";
+        return "•";
+      }
+
+      function renderTypeFilters() {
+        const availableTypes = new Set(files.map(file => file.type));
+        const types = typeFilterOrder.filter(type => type === "All" || availableTypes.has(type));
+        typeFiltersEl.innerHTML = types.map(type => (
+          `<button class="filter-chip" type="button" data-type="${escapeHtml(type)}" aria-pressed="${type === activeType ? "true" : "false"}">${escapeHtml(type)}</button>`
+        )).join("");
+      }
+
+      function updateFilterStates() {
+        smartViewsEl.querySelectorAll("[data-view]").forEach(button => {
+          button.setAttribute("aria-pressed", button.dataset.view === activeView ? "true" : "false");
+        });
+        sortButtons.forEach(button => {
+          button.setAttribute("aria-pressed", button.dataset.sort === sortMode ? "true" : "false");
+        });
+        typeFiltersEl.querySelectorAll("[data-type]").forEach(button => {
+          button.setAttribute("aria-pressed", button.dataset.type === activeType ? "true" : "false");
+        });
+        statusFiltersEl.querySelectorAll("[data-status]").forEach(button => {
+          button.setAttribute("aria-pressed", button.dataset.status === activeStatus ? "true" : "false");
+        });
+      }
+
+      function renderActiveFilters() {
+        const filters = [];
+        if (activeView !== "all") filters.push({ label: `View: ${formatName(activeView)}`, clear: "view" });
+        if (activeFolder) filters.push({ label: formatName(activeFolder.split("/").pop()), clear: "folder" });
+        if (activeType !== "All") filters.push({ label: `Type: ${activeType}`, clear: "type" });
+        if (activeStatus !== "All") filters.push({ label: `Status: ${activeStatus}`, clear: "status" });
+        if (pmOnly) filters.push({ label: "PM 2.0", clear: "pm" });
+        if (backlogOnly) filters.push({ label: "Backlog only", clear: "backlog" });
+        if (hiddenAdvancedFilter) filters.push({ label: `Mode: ${formatName(hiddenAdvancedFilter)}`, clear: "advanced" });
+        if (searchScope !== "all") filters.push({ label: `Scope: ${formatName(searchScope)}`, clear: "scope" });
+        if (searchEl.value.trim()) filters.push({ label: `Search: ${searchEl.value.trim()}`, clear: "search" });
+        activeFiltersEl.innerHTML = filters.map(filter => `<button class="active-filter" type="button" data-clear="${filter.clear}">${escapeHtml(filter.label)} x</button>`).join("");
+      }
+
+      function renderToc() {
+        const entries = fileChangelogEntries(activePath, 3);
+        if (showRaw || (currentHeadings.length < 2 && !entries.length)) {
+          tocEl.hidden = true;
+          tocLinksEl.innerHTML = "";
+          tocChangelogEl.innerHTML = "";
+          return;
+        }
+        tocEl.hidden = false;
+        tocLinksEl.innerHTML = currentHeadings.length >= 2 ? currentHeadings.map(heading => (
+          `<button class="toc-link" type="button" data-heading="${escapeHtml(heading.id)}" data-level="${heading.level}">${escapeHtml(heading.text.replace(/`|\*/g, ""))}</button>`
+        )).join("") : "";
+        tocChangelogToggle.hidden = !entries.length;
+        tocChangelogToggle.setAttribute("aria-expanded", tocChangelogOpen ? "true" : "false");
+        tocChangelogEl.hidden = !tocChangelogOpen || !entries.length;
+        tocChangelogEl.innerHTML = entries.length ? `
+          <div class="toc-changelog-list">
+            ${entries.map(entry => `
+              <button class="toc-changelog-item" type="button" data-file-open="CHANGELOG.md">
+                <span class="toc-change-time">${escapeHtml(compactTimestamp(entry.timestamp))}</span>
+                <span class="toc-change-text">${escapeHtml(plainInlineText(entry.change))}</span>
+              </button>
+            `).join("")}
+          </div>
+        ` : "";
+      }
+
+      function updateActiveToc() {
+        if (tocEl.hidden) return;
+        const headings = currentHeadings
+          .map(heading => document.getElementById(heading.id))
+          .filter(Boolean);
+        let active = headings[0]?.id || "";
+        headings.forEach(heading => {
+          if (heading.getBoundingClientRect().top < 160) active = heading.id;
+        });
+        tocLinksEl.querySelectorAll(".toc-link").forEach(link => {
+          link.classList.toggle("active", link.dataset.heading === active);
+        });
+      }
+
+      function paletteItems() {
+        const commands = [
+          { title: "Open Dashboard", action: () => { activePath = ""; activeTab = "tools"; renderDashboard(); renderFileList(); saveState(); } },
+          { title: "View Active Work", action: () => { activeView = "active"; renderFileList(); saveState(); } },
+          { title: "View Backlogs", action: () => { activeView = "backlogs"; renderFileList(); saveState(); } },
+          { title: "View Templates", action: () => { activeView = "templates"; renderFileList(); saveState(); } },
+          { title: "View Governance", action: () => { activeView = "governance"; renderFileList(); saveState(); } },
+          { title: "View Recently Updated", action: () => { activeView = "updated"; sortMode = "modified"; renderFileList(); saveState(); } },
+          { title: "Open Changelog", action: () => openFile("CHANGELOG.md") },
+          { title: sidebarHidden ? "Show Navigation" : "Hide Navigation", action: () => toggleSidebarButton.click() },
+          { title: wideMode ? "Use Standard Width" : "Use Wide Reading Width", action: () => toggleWidthButton.click() },
+          { title: "Clear Filters", action: resetFilters }
+        ];
+        const recent = Object.entries(usageTelemetry)
+          .filter(([key]) => key.startsWith("open:"))
+          .sort((a, b) => b[1] - a[1])
+          .map(([key]) => fileByPath(key.replace(/^open:/, "")))
+          .filter(Boolean)
+          .slice(0, 6)
+          .map(file => ({ title: file.title, subtitle: formatLocation(file.path), kind: "Recent", section: "Recent", action: () => openFile(file.path) }));
+        const headings = files.flatMap(file => file.headings.slice(0, 6).map(heading => ({
+          title: heading,
+          subtitle: file.title,
+          kind: "Heading",
+          section: "Headings",
+          action: () => openFile(file.path)
+        }))).slice(0, 80);
+        const tasks = taskRows("", 40).map(row => ({
+          title: row.text,
+          subtitle: row.file.title,
+          kind: row.status,
+          section: "Tasks",
+          action: () => openFile(row.file.path)
+        }));
+        const folderJumps = allFolderPaths().map(folder => ({
+          title: folderAlias(folder),
+          subtitle: folder,
+          kind: "Folder",
+          section: "Folders",
+          action: () => {
+            activeFolder = folder;
+            collapsedFolders.clear();
+            renderFileList();
+            saveState();
+          }
+        }));
+        const smartFilters = smartViews().map(view => ({
+          title: view.label,
+          subtitle: view.description,
+          kind: "Smart filter",
+          section: "Smart Filters",
+          action: () => {
+            activeView = view.id;
+            renderFileList();
+            saveState();
+          }
+        }));
+        return [
+          ...commands.map(command => ({ ...command, kind: "Command", section: "Commands" })),
+          ...recent,
+          ...smartFilters,
+          ...folderJumps,
+          ...headings,
+          ...tasks,
+          ...files.map(file => ({ title: file.title, subtitle: `${formatLocation(file.path)} · ${summaryFor(file)}`, kind: file.type, section: "Files", action: () => openFile(file.path) }))
+        ];
+      }
+
+      function renderPalette() {
+        const query = paletteSearchEl.value.trim();
+        const items = paletteItems()
+          .filter(item => !query || fuzzyMatch(`${item.title} ${item.subtitle || ""} ${item.kind}`, query))
+          .sort((a, b) => {
+            const exactA = normalizeSearch(a.title) === normalizeSearch(query) ? 1000 : 0;
+            const exactB = normalizeSearch(b.title) === normalizeSearch(query) ? 1000 : 0;
+            return exactB - exactA;
+          })
+          .slice(0, 24);
+        let lastSection = "";
+        paletteSelection = Math.min(paletteSelection, Math.max(0, items.length - 1));
+        paletteResultsEl.innerHTML = items.map((item, index) => {
+          const section = item.section || item.kind;
+          const heading = section !== lastSection ? `<div class="palette-section">${escapeHtml(section)}</div>` : "";
+          lastSection = section;
+          return `${heading}<button class="mini-button" type="button" data-palette-index="${index}" data-selected="${index === paletteSelection ? "true" : "false"}"><strong>${escapeHtml(item.title)}</strong><br><span class="file-summary">${escapeHtml(item.kind)}${item.subtitle ? ` - ${item.subtitle}` : ""}</span></button>`;
+        }).join("");
+        paletteResultsEl._items = items;
+      }
+
+      function openPalette() {
+        paletteBackdropEl.hidden = false;
+        paletteSearchEl.value = "";
+        paletteSelection = 0;
+        renderPalette();
+        paletteSearchEl.focus();
+      }
+
+      function closePalette() {
+        paletteBackdropEl.hidden = true;
+      }
+
+      function updateBreadcrumb(filePath) {
+        const parts = filePath ? filePath.split("/").slice(0, -1) : [];
+        const shown = parts.length > 4 ? ["...", ...parts.slice(-3)] : parts;
+        breadcrumbEl.innerHTML = shown.map((part, shownIndex) => {
+          const index = part === "..." ? parts.length - 4 : (parts.length > 4 ? parts.length - 3 + shownIndex - 1 : shownIndex);
+          if (part === "...") return `<button type="button" data-folder-filter="${escapeHtml(parts.slice(0, index + 1).join("/"))}" title="Breadcrumb overflow">${escapeHtml(part)}</button>`;
+          const folderPath = parts.slice(0, index + 1).join("/");
+          return `<button type="button" data-folder-filter="${escapeHtml(folderPath)}" data-copy-folder="${escapeHtml(part)}" title="Show siblings or copy folder name if needed">${escapeHtml(folderAlias(folderPath))}</button>`;
+        }).join("");
+        if (activeView !== "all") {
+          breadcrumbEl.innerHTML += `<button type="button" data-set-view="${escapeHtml(activeView)}">${escapeHtml(currentSmartView().label)}</button>`;
+        }
+      }
+
+      function formatTitle(filePath) {
+        return formatName(filePath.split("/").pop());
+      }
+
+      function formatLocation(filePath) {
+        const parts = filePath.split("/").slice(0, -1);
+        return parts.length ? parts.join(" / ") : "Root level";
+      }
+
+      function activeIndexInVisibleList() {
+        return filteredFiles().findIndex(file => file.path === activePath);
+      }
+
+      function navigateVisible(offset) {
+        const visible = filteredFiles();
+        if (!visible.length) return;
+        const current = activeIndexInVisibleList();
+        const next = current < 0 ? 0 : Math.min(visible.length - 1, Math.max(0, current + offset));
+        openFile(visible[next].path);
+      }
+
+      function renderContent() {
+        modeLabel.textContent = showRaw ? "Raw" : "Rendered";
+        rawButton.textContent = showRaw ? "Rendered" : "Raw";
+        if (!activePath) return;
+        viewerShellEl.classList.remove("dashboard-view");
+        emptyEl.hidden = true;
+        viewerEl.hidden = false;
+        viewerEl.className = showRaw ? "raw" : "markdown";
+        viewerEl.innerHTML = showRaw ? escapeHtml(activeContent) : renderMarkdown(activeContent);
+        renderToc();
+        updateDocMeta(activeFile());
+        updateActiveToc();
+        saveState();
+      }
+
+      async function fetchJson(url) {
+        const response = await fetch(url, { headers: { "Accept": "application/json" } });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || `Request failed: ${response.status}`);
+        return data;
+      }
+
+      async function openFile(filePath) {
+        activePath = filePath;
+        selectedNavPath = filePath;
+        trackUsage(`open:${filePath}`);
+        const parentFolder = filePath.split("/").slice(0, -1).join("/");
+        parentFolder.split("/").map((_, index, parts) => parts.slice(0, index + 1).join("/")).forEach(folder => collapsedFolders.delete(folder));
+        renderFileList();
+        titleEl.textContent = formatTitle(filePath);
+        pathEl.textContent = "";
+        pathEl.hidden = true;
+        updateBreadcrumb(filePath);
+        updateDocMeta(activeFile());
+        emptyEl.hidden = false;
+        emptyEl.textContent = "Loading file...";
+        viewerEl.hidden = true;
+        tocEl.hidden = true;
+        saveState();
+
+        try {
+          const data = await fetchJson(`/api/file?path=${encodeURIComponent(filePath)}`);
+          activeContent = data.content || "";
+          renderContent();
+        } catch (error) {
+          emptyEl.hidden = false;
+          emptyEl.innerHTML = `<span class="error">${escapeHtml(error.message)}</span>`;
+          viewerEl.hidden = true;
+        }
+      }
+
+      async function loadFiles() {
+        try {
+          loadState();
+          applyDisplayState();
+          const data = await fetchJson("/api/files");
+          files = decorateFiles(data.files || []);
+          renderTypeFilters();
+          renderNavTabs();
+          renderSmartViews();
+          renderPresets();
+          renderAdvancedFilters();
+          renderFileList();
+          const restored = activePath ? files.find(file => file.path === activePath) : null;
+          const preferred = restored || files.find(file => file.path.endsWith("00_START_HERE/README_FIRST.md")) || files[0];
+          if (preferred) openFile(preferred.path);
+          else renderDashboard();
+        } catch (error) {
+          countEl.textContent = "Could not load files";
+          emptyEl.innerHTML = `<span class="error">${escapeHtml(error.message)}</span>`;
+        }
+      }
+
+      fileListEl.addEventListener("click", event => {
+        const folder = event.target.closest("button[data-folder]");
+        if (folder) {
+          const folderPath = folder.dataset.folder;
+          if (collapsedFolders.has(folderPath)) collapsedFolders.delete(folderPath);
+          else collapsedFolders.add(folderPath);
+          renderFileList();
+          saveState();
+          return;
+        }
+
+        const button = event.target.closest("button[data-path]");
+        if (button) {
+          selectedNavPath = button.dataset.path;
+          openFile(button.dataset.path);
+        }
+      });
+
+      searchEl.addEventListener("input", () => {
+        if (searchEl.value.trim()) collapsedFolders.clear();
+        renderFileList();
+        saveState();
+      });
+
+      smartViewsEl.addEventListener("click", event => {
+        const button = event.target.closest("button[data-view]");
+        if (!button) return;
+        activeView = button.dataset.view;
+        collapsedFolders.clear();
+        trackUsage(`view:${activeView}`);
+        renderFileList();
+        saveState();
+        const target = defaultFileForView(activeView);
+        if (target) openFile(target);
+      });
+
+      sortButtons.forEach(button => {
+        button.addEventListener("click", () => {
+          sortMode = button.dataset.sort;
+          renderFileList();
+          saveState();
+        });
+      });
+
+      activeFiltersEl.addEventListener("click", event => {
+        const button = event.target.closest("button[data-clear]");
+        if (!button) return;
+        if (button.dataset.clear === "view") activeView = "all";
+        if (button.dataset.clear === "folder") activeFolder = "";
+        if (button.dataset.clear === "type") activeType = "All";
+        if (button.dataset.clear === "status") activeStatus = "All";
+        if (button.dataset.clear === "pm") pmOnly = false;
+        if (button.dataset.clear === "backlog") backlogOnly = false;
+        if (button.dataset.clear === "advanced") hiddenAdvancedFilter = "";
+        if (button.dataset.clear === "scope") {
+          searchScope = "all";
+          searchScopeEl.value = searchScope;
+        }
+        if (button.dataset.clear === "search") searchEl.value = "";
+        renderFileList();
+        saveState();
+      });
+
+      typeFiltersEl.addEventListener("click", event => {
+        const button = event.target.closest("button[data-type]");
+        if (!button) return;
+        activeType = button.dataset.type;
+        collapsedFolders.clear();
+        renderFileList();
+        saveState();
+      });
+
+      statusFiltersEl.addEventListener("click", event => {
+        const button = event.target.closest("button[data-status]");
+        if (!button) return;
+        activeStatus = button.dataset.status;
+        collapsedFolders.clear();
+        renderFileList();
+        saveState();
+      });
+
+      searchScopeEl.addEventListener("change", () => {
+        searchScope = searchScopeEl.value;
+        renderFileList();
+        saveState();
+      });
+
+      presetRowEl.addEventListener("click", event => {
+        const button = event.target.closest("button[data-preset]");
+        if (!button) return;
+        const preset = [...defaultPresets, ...savedPresets].find(item => item.id === button.dataset.preset);
+        if (preset) applyPreset(preset);
+      });
+
+      addCustomViewButton.addEventListener("click", () => {
+        const label = prompt("Name this smart view");
+        if (!label) return;
+        const query = prompt("What should it match? Try words like source, pilot, agent, or risk.", searchEl.value.trim());
+        const id = `custom-${Date.now()}`;
+        customSmartViews.push({ id, label, query: query || label, description: `Custom fuzzy match for "${query || label}".`, icon: "+" });
+        activeView = id;
+        renderFileList();
+        saveState();
+      });
+
+      savePresetButton.addEventListener("click", () => {
+        const label = prompt("Preset name", `${currentSmartView().label} preset`);
+        if (!label) return;
+        savedPresets.push({
+          id: `saved-${Date.now()}`,
+          label,
+          view: activeView,
+          type: activeType,
+          status: activeStatus,
+          folder: activeFolder,
+          search: searchEl.value.trim(),
+          searchScope
+        });
+        renderFileList();
+        saveState();
+      });
+
+      advancedFiltersEl.addEventListener("click", event => {
+        const button = event.target.closest("button[data-advanced-filter]");
+        if (!button) return;
+        hiddenAdvancedFilter = hiddenAdvancedFilter === button.dataset.advancedFilter ? "" : button.dataset.advancedFilter;
+        renderFileList();
+        saveState();
+      });
+
+      navTabsEl.addEventListener("click", event => {
+        const button = event.target.closest("button[data-nav-tab]");
+        if (!button) return;
+        const tab = navTabs.find(item => item.id === button.dataset.navTab);
+        if (!tab) return;
+        activeTab = tab.id;
+        trackUsage(`nav-panel:${tab.id}`);
+        renderFileList();
+        saveState();
+      });
+
+      document.querySelectorAll("[data-toggle-section]").forEach(button => {
+        button.addEventListener("click", () => {
+          const section = button.dataset.toggleSection;
+          if (collapsedSections.has(section)) collapsedSections.delete(section);
+          else collapsedSections.add(section);
+          applyDisplayState();
+          saveState();
+        });
+      });
+
+      [workspaceProfileEl, roleProfileEl, pilotProfileEl].forEach(select => {
+        select.addEventListener("change", () => {
+          workspaceProfile = workspaceProfileEl.value;
+          roleProfile = roleProfileEl.value;
+          pilotProfile = pilotProfileEl.value;
+          if (workspaceProfile === "simple") simpleMode = true;
+          if (roleProfile === "governance") activeView = "governance";
+          if (roleProfile === "builder") activeView = "buildout";
+          if (pilotProfile === "onboarding") activeView = "onboarding";
+          renderFileList();
+          saveState();
+        });
+      });
+
+      toggleIconRailButton.addEventListener("click", () => {
+        iconRail = !iconRail;
+        if (iconRail) labelsCollapsed = true;
+        applyDisplayState();
+        saveState();
+      });
+
+      toggleLabelsButton.addEventListener("click", () => {
+        labelsCollapsed = !labelsCollapsed;
+        applyDisplayState();
+        saveState();
+      });
+
+      toggleSimpleModeButton.addEventListener("click", () => {
+        simpleMode = !simpleMode;
+        applyDisplayState();
+        saveState();
+      });
+
+      resetLayoutButton.addEventListener("click", () => {
+        sidebarHidden = false;
+        wideMode = false;
+        iconRail = false;
+        labelsCollapsed = false;
+        simpleMode = false;
+        collapsedSections.clear();
+        applyDisplayState();
+        saveState();
+      });
+
+      resetNavButton.addEventListener("click", () => {
+        customSmartViews = [];
+        savedPresets = [];
+        resetFilters();
+      });
+
+      showShortcutsButton.addEventListener("click", () => {
+        shortcutOverlayEl.hidden = !shortcutOverlayEl.hidden;
+      });
+
+      focusButton.addEventListener("click", () => {
+        pmOnly = !pmOnly;
+        collapsedFolders.clear();
+        renderFileList();
+        saveState();
+      });
+
+      backlogButton.addEventListener("click", () => {
+        backlogOnly = !backlogOnly;
+        collapsedFolders.clear();
+        renderFileList();
+        saveState();
+      });
+
+      document.addEventListener("click", event => {
+        const routeButton = event.target.closest("button[data-nav-tab]");
+        if (routeButton && !navTabsEl.contains(routeButton)) {
+          const tab = navTabs.find(item => item.id === routeButton.dataset.navTab);
+          if (tab) {
+            activeTab = tab.id;
+            activeView = tab.view;
+            renderFileList();
+            saveState();
+            return;
+          }
+        }
+
+        const viewButton = event.target.closest("button[data-set-view]");
+        if (viewButton) {
+          activeView = viewButton.dataset.setView;
+          renderFileList();
+          saveState();
+          const target = defaultFileForView(activeView);
+          if (target) openFile(target);
+          return;
+        }
+
+        const folderButton = event.target.closest("button[data-folder-filter]");
+        if (folderButton) {
+          if (event.altKey && folderButton.dataset.copyFolder) {
+            writeClipboard(folderButton.dataset.copyFolder, folderButton, folderButton.textContent);
+            return;
+          }
+          activeFolder = folderButton.dataset.folderFilter;
+          collapsedFolders.clear();
+          renderFileList();
+          saveState();
+          return;
+        }
+
+        const metaButton = event.target.closest("button[data-meta-filter]");
+        if (metaButton) {
+          if (metaButton.dataset.metaFilter === "type") activeType = metaButton.dataset.metaValue;
+          if (metaButton.dataset.metaFilter === "status") activeStatus = metaButton.dataset.metaValue;
+          if (metaButton.dataset.metaFilter === "view") activeView = metaButton.dataset.metaValue;
+          if (metaButton.dataset.metaFilter === "steward") {
+            activeView = "ownership";
+            searchEl.value = metaButton.dataset.metaValue;
+            searchScope = "contents";
+            searchScopeEl.value = searchScope;
+            const target = fileByPath("Product Management 2.0 - Codex/03_GOVERNANCE/OWNERSHIP_REGISTRY.md");
+            renderFileList();
+            saveState();
+            if (target) openFile(target.path);
+            return;
+          }
+          renderFileList();
+          saveState();
+          return;
+        }
+
+        const openButton = event.target.closest("button[data-file-open]");
+        if (openButton) {
+          openFile(openButton.dataset.fileOpen);
+          return;
+        }
+
+        const headingButton = event.target.closest("button[data-copy-section]");
+        if (headingButton) {
+          const heading = currentHeadings.find(item => item.id === headingButton.dataset.copySection);
+          if (!heading) return;
+          writeClipboard(heading.text.replace(/`|\*/g, ""), headingButton, "Copy");
+        }
+      });
+
+      homeButton.addEventListener("click", () => {
+        activePath = "";
+        renderDashboard();
+        renderFileList();
+        saveState();
+      });
+
+      tocLinksEl.addEventListener("click", event => {
+        const button = event.target.closest("button[data-heading]");
+        if (!button) return;
+        document.getElementById(button.dataset.heading)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      tocChangelogToggle.addEventListener("click", () => {
+        tocChangelogOpen = !tocChangelogOpen;
+        renderToc();
+        saveState();
+      });
+
+      tocChangelogEl.addEventListener("click", event => {
+        const openButton = event.target.closest("button[data-file-open]");
+        if (!openButton) return;
+        openFile(openButton.dataset.fileOpen);
+      });
+
+      viewerEl.addEventListener("scroll", updateActiveToc);
+      document.addEventListener("scroll", updateActiveToc, { passive: true });
+
+      expandAllButton.addEventListener("click", () => {
+        collapsedFolders.clear();
+        renderFileList();
+        saveState();
+      });
+
+      collapseAllButton.addEventListener("click", () => {
+        allFolderPaths().forEach(folder => collapsedFolders.add(folder));
+        renderFileList();
+        saveState();
+      });
+
+      clearFiltersButton.addEventListener("click", resetFilters);
+
+      toggleSidebarButton.addEventListener("click", () => {
+        sidebarHidden = !sidebarHidden;
+        applyDisplayState();
+        saveState();
+      });
+
+      toggleWidthButton.addEventListener("click", () => {
+        wideMode = !wideMode;
+        applyDisplayState();
+        saveState();
+      });
+
+      openPaletteButton.addEventListener("click", openPalette);
+      paletteSearchEl.addEventListener("input", () => {
+        paletteSelection = 0;
+        renderPalette();
+      });
+      paletteSearchEl.addEventListener("keydown", event => {
+        if (event.key === "Escape") closePalette();
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          paletteSelection = Math.min((paletteResultsEl._items?.length || 1) - 1, paletteSelection + 1);
+          renderPalette();
+          return;
+        }
+        if (event.key === "ArrowUp") {
+          event.preventDefault();
+          paletteSelection = Math.max(0, paletteSelection - 1);
+          renderPalette();
+          return;
+        }
+        if (event.key === "Enter") {
+          const item = paletteResultsEl._items?.[paletteSelection] || paletteResultsEl._items?.[0];
+          if (!item) return;
+          closePalette();
+          item.action();
+        }
+      });
+      paletteBackdropEl.addEventListener("click", event => {
+        if (event.target === paletteBackdropEl) closePalette();
+      });
+      paletteResultsEl.addEventListener("click", event => {
+        const button = event.target.closest("button[data-palette-index]");
+        if (!button) return;
+        const item = paletteResultsEl._items?.[Number(button.dataset.paletteIndex)];
+        if (!item) return;
+        closePalette();
+        item.action();
+      });
+
+      previousButton.addEventListener("click", () => navigateVisible(-1));
+      nextButton.addEventListener("click", () => navigateVisible(1));
+
+      async function writeClipboard(text, button, label) {
+        try {
+          await navigator.clipboard.writeText(text);
+          button.textContent = "Copied";
+          setTimeout(() => { button.textContent = label; }, 900);
+        } catch {
+          button.textContent = "Copy failed";
+          setTimeout(() => { button.textContent = label; }, 900);
+        }
+      }
+
+      rawButton.addEventListener("click", () => {
+        showRaw = !showRaw;
+        renderContent();
+      });
+
+      document.addEventListener("keydown", event => {
+        if (event.target.matches("input, textarea")) return;
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+          event.preventDefault();
+          openPalette();
+          return;
+        }
+        if (event.key === "Escape") {
+          closePalette();
+          return;
+        }
+        if (event.key === "/") {
+          event.preventDefault();
+          searchEl.focus();
+        }
+        if (event.key === "?") {
+          shortcutOverlayEl.hidden = !shortcutOverlayEl.hidden;
+        }
+        if (event.key.toLowerCase() === "j" || event.key.toLowerCase() === "k") {
+          event.preventDefault();
+          moveSelectedNav(event.key.toLowerCase() === "j" ? 1 : -1);
+          return;
+        }
+        if (event.key === "Enter" && selectedNavPath) {
+          event.preventDefault();
+          openFile(selectedNavPath);
+          return;
+        }
+        if (event.key === "ArrowLeft") navigateVisible(-1);
+        if (event.key === "ArrowRight") navigateVisible(1);
+        if (event.key.toLowerCase() === "r") {
+          showRaw = !showRaw;
+          renderContent();
+        }
+      });
+
+      function moveSelectedNav(offset) {
+        const visible = sortedFiles(filteredFiles());
+        if (!visible.length) return;
+        const current = visible.findIndex(file => file.path === selectedNavPath);
+        const nextIndex = current < 0 ? 0 : Math.min(visible.length - 1, Math.max(0, current + offset));
+        selectedNavPath = visible[nextIndex].path;
+        renderFileList();
+        saveState();
+      }
+
+      loadFiles();
+    </script>
+  </body>
+</html>
